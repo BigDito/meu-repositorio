@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dito ❤️ Duda</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#ff006a 0%,#7a003c 45%,#12000b 100%);
+color:white;
+overflow-x:hidden;
+position:relative;
+}
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background:
+radial-gradient(circle at top left, rgba(255,255,255,0.15), transparent 30%),
+radial-gradient(circle at bottom right, rgba(255,0,120,0.25), transparent 35%),
+radial-gradient(circle at center, rgba(255,255,255,0.05), transparent 45%);
+z-index:-2;
+}
+
+body::after{
+content:"";
+position:fixed;
+inset:0;
+backdrop-filter:blur(5px);
+z-index:-1;
+}
+
+header{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:40px 20px;
+}
+
+.hero{
+max-width:900px;
+animation:fadeUp 1.5s ease;
+}
+
+.top-text{
+letter-spacing:8px;
+font-size:1rem;
+text-transform:uppercase;
+color:#ffd6e7;
+margin-bottom:20px;
+}
+
+h1{
+font-family:'Cormorant Garamond',serif;
+font-size:7rem;
+line-height:1;
+margin-bottom:25px;
+text-shadow:0 0 20px rgba(255,255,255,0.3);
+}
+
+.hero p{
+font-size:1.3rem;
+line-height:2;
+color:#ffe7ef;
+max-width:700px;
+margin:auto;
+}
+
+.btn{
+display:inline-block;
+margin-top:40px;
+padding:18px 50px;
+border-radius:60px;
+text-decoration:none;
+color:white;
+font-weight:600;
+background:linear-gradient(135deg,#ff4f9d,#ff006a);
+box-shadow:0 10px 30px rgba(255,0,120,0.4);
+transition:0.4s;
+}
+
+.btn:hover{
+transform:translateY(-6px) scale(1.05);
+box-shadow:0 15px 40px rgba(255,0,120,0.7);
+}
+
+section{
+padding:120px 8%;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:70px;
+}
+
+.section-title h2{
+font-family:'Cormorant Garamond',serif;
+font-size:4.5rem;
+}
+
+.section-title p{
+color:#ffd7e6;
+letter-spacing:3px;
+text-transform:uppercase;
+}
+
+.contador-box,
+.card,
+.carta,
+#gameArea{
+background:rgba(255,255,255,0.12);
+border:1px solid rgba(255,255,255,0.15);
+backdrop-filter:blur(18px);
+box-shadow:0 8px 40px rgba(255,0,102,0.2);
+}
+
+.contador-box{
+max-width:850px;
+margin:auto;
+padding:60px 30px;
+border-radius:35px;
+text-align:center;
+}
+
+#contador{
+font-family:'Cormorant Garamond',serif;
+font-size:4rem;
+line-height:1.4;
+margin-top:25px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+.card{
+padding:40px 30px;
+border-radius:30px;
+transition:0.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card h3{
+font-size:2rem;
+margin-bottom:20px;
+font-family:'Cormorant Garamond',serif;
+}
+
+.card p{
+line-height:1.9;
+color:#ffe5ee;
+}
+
+.galeria{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.galeria img{
+width:100%;
+height:400px;
+object-fit:cover;
+border-radius:25px;
+border:3px solid rgba(255,255,255,0.15);
+transition:0.5s;
+box-shadow:0 10px 30px rgba(255,0,120,0.3);
+}
+
+.galeria img:hover{
+transform:scale(1.04) rotate(1deg);
+}
+
+.carta{
+max-width:900px;
+margin:auto;
+padding:60px;
+border-radius:35px;
+text-align:center;
+}
+
+.carta p{
+font-size:1.3rem;
+line-height:2.2;
+color:#fff0f5;
+}
+
+#gameArea{
+width:100%;
+height:400px;
+border-radius:30px;
+position:relative;
+overflow:hidden;
+}
+
+footer{
+padding:50px 20px;
+text-align:center;
+color:#ffd7e6;
+}
+
+.coracao{
+position:fixed;
+top:-10px;
+color:#ffb3cf;
+animation:cair linear forwards;
+z-index:999;
+pointer-events:none;
+}
+
+@keyframes cair{
+to{
+transform:translateY(110vh) rotate(360deg);
+}
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+audio{
+position:fixed;
+right:20px;
+bottom:20px;
+z-index:9999;
+border-radius:20px;
+padding:5px;
+background:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="musica" autoplay loop controls>
+<source src="Dueto - Chico e Clara Buarque.mp3" type="audio/mpeg">
+</audio>
+
+<header>
+<div class="hero">
+
+<div class="top-text">
+Feliz dia dos namorados
+</div>
+
+<h1>
+Dito ❤️ Duda
+</h1>
+
+<p>
+Desde que você apareceu na minha vida,
+tudo ficou mais bonito.
+Você é meu lugar favorito,
+minha paz e meu amor.
+</p>
+
+<a href="#contador-section" class="btn">
+Ver Nossa História ✨
+</a>
+
+</div>
+</header>
+
+<section id="contador-section">
+
+<div class="section-title">
+<p>Desde 11 de Janeiro de 2026</p>
+<h2>Nosso Tempo Juntos ⏳</h2>
+</div>
+
+<div class="contador-box">
+<h3>Cada segundo com você vale ouro ❤️</h3>
+<div id="contador"></div>
+</div>
+
+</section>
+
+<section>
+
+<div class="section-title">
+<p>Mini Game</p>
+<h2>Pegue os Corações ❤️</h2>
+</div>
+
+<div style="max-width:700px;margin:auto;text-align:center;">
+
+<h3 style="margin-bottom:20px;font-size:2rem;">
+Pontos: <span id="pontos">0</span>
+</h3>
+
+<div id="gameArea"></div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="section-title">
+<p>Coisas que amo em você</p>
+<h2>Motivos Para Te Amar ❤️</h2>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<h3>Seu Jeito</h3>
+<p>
+O jeito que você sorri e cuida de mim faz eu me apaixonar ainda mais todos os dias.
+</p>
+</div>
+
+<div class="card">
+<h3>Nossa Conexão</h3>
+<p>
+Tudo fica mais leve quando estou com você.
+</p>
+</div>
+
+<div class="card">
+<h3>Você ❤️</h3>
+<p>
+Você é uma das melhores coisas que já aconteceram comigo.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="section-title">
+<p>Nossos Momentos</p>
+<h2>Fotinhas que eu amo ❤️📸</h2>
+</div>
+
+<div class="galeria">
+
+<img src="WhatsApp Image 2026-05-21 at 14.56.20 (2).jpeg" alt="Daniel e Duda">
+
+<img src="WhatsApp Image 2026-05-21 at 14.56.20.jpeg" alt="Daniel e Duda">
+
+<img src="WhatsApp Image 2026-05-21 at 14.56.21.jpeg" alt="Daniel e Duda">
+
+<img src="WhatsApp Image 2026-05-21 at 14.56.22 (1).jpeg" alt="Daniel e Duda">
+
+<img src="WhatsApp Image 2026-05-21 at 14.56.22 (2).jpeg" alt="Daniel e Duda">
+
+<img src="WhatsApp Image 2026-05-21 at 14.56.22 (3).jpeg" alt="Daniel e Duda">
+
+<img src="WhatsApp Image 2026-05-21 at 14.56.22 (4).jpeg" alt="Daniel e Duda">
+
+<img src="WhatsApp Image 2026-05-21 at 14.56.22.jpeg" alt="Daniel e Duda">
+
+</div>
+
+</section>
+
+<section>
+
+<div class="section-title">
+<p>Uma mensagem especial</p>
+<h2>Pra Você 💌</h2>
+</div>
+
+<div class="carta">
+<p>
+Meu amor,
+obrigado por existir e fazer meus dias melhores.
+Quero viver muitos momentos incríveis ao seu lado.
+
+Eu te amo minha chicoritinha ❤️
+</p>
+</div>
+
+</section>
+
+<footer>
+Feito com amor por Dito ❤️
+</footer>
+
+<script>
+
+function criarCoracao(){
+
+const coracao = document.createElement("div");
+
+coracao.classList.add("coracao");
+
+coracao.innerHTML = "❤";
+
+coracao.style.left = Math.random() * 100 + "vw";
+
+coracao.style.fontSize = Math.random() * 25 + 10 + "px";
+
+coracao.style.animationDuration = Math.random() * 3 + 3 + "s";
+
+document.body.appendChild(coracao);
+
+setTimeout(() => {
+coracao.remove();
+},6000);
+}
+
+setInterval(criarCoracao,250);
+
+const dataNamoro =
+new Date("2026-01-11T00:00:00");
+
+function atualizarContador(){
+
+const agora = new Date();
+const diferenca = agora - dataNamoro;
+
+const segundos = Math.floor(diferenca / 1000);
+const minutos = Math.floor(segundos / 60);
+const horas = Math.floor(minutos / 60);
+const dias = Math.floor(horas / 24);
+
+const anos = Math.floor(dias / 365);
+const meses = Math.floor((dias % 365) / 30);
+
+const diasRestantes = (dias % 365) % 30;
+const horasRestantes = horas % 24;
+const minutosRestantes = minutos % 60;
+const segundosRestantes = segundos % 60;
+
+document.getElementById("contador").innerHTML = `
+${anos} anos<br>
+${meses} meses<br>
+${diasRestantes} dias<br>
+${horasRestantes} horas<br>
+${minutosRestantes} minutos<br>
+${segundosRestantes} segundos ❤️
+`;
+}
+
+setInterval(atualizarContador,1000);
+atualizarContador();
+
+const gameArea = document.getElementById("gameArea");
+const pontosTexto = document.getElementById("pontos");
+
+let pontos = 0;
+
+function criarCoracaoGame(){
+
+const heart = document.createElement("div");
+
+heart.innerHTML = "💖";
+
+heart.style.position = "absolute";
+heart.style.fontSize = Math.random() * 25 + 25 + "px";
+heart.style.cursor = "pointer";
+heart.style.left = Math.random() * 90 + "%";
+heart.style.top = Math.random() * 80 + "%";
+
+gameArea.appendChild(heart);
+
+heart.onclick = () => {
+
+pontos++;
+
+pontosTexto.innerText = pontos;
+
+heart.style.transform = "scale(1.5)";
+
+setTimeout(() => {
+heart.remove();
+},100);
+};
+
+setTimeout(() => {
+if(heart.parentNode){
+heart.remove();
+}
+},2000);
+}
+
+setInterval(criarCoracaoGame,700);
+
+const musica = document.getElementById("musica");
+
+document.body.addEventListener("click", () => {
+musica.play();
+},{ once:true });
+
+</script>
+
+</body>
+</html>
